@@ -1,0 +1,42 @@
+---
+- name: create ansible waka
+  file:
+    path: ~/lyfilez
+    state: directory
+  notify:
+  - restart nginx
+- name:
+  debug:
+   var: Music_list
+   var: Strings
+- name: my ansible env
+  environment:
+    ENV_IN_TASK: /home
+  # command: ls $EXAMPLE
+  command: ls $ENV_IN_TASK
+  register: output
+- name: did it run
+  debug:
+    var: output.stdout_lines
+- name: run
+  command: ls /
+  register: myout
+  #when: output is succeeded
+  #when: output is skipped
+  #when: output is changed 
+# multiple conditions or logical and
+  when:
+   # - output is failed
+   # - output.stdout_lines.find("nginx") != -1 used when you cat a file
+   - Strings == "hello there"
+- name: print
+  debug:
+    var: myout.stdout_lines
+
+#- name: copy file
+ # copy:
+ #  src: /etc/ansible/iventoryFile/my
+ #  dest: ~/
+ #  owner: linux
+ #  group: linux
+ #  mode: '0741'

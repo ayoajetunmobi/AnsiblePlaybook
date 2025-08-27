@@ -1,0 +1,37 @@
+handlers
+ansible handlers are used to run one off events anytime a event occurs
+and it is specified with the notify keword at the end of a task section
+
+eg
+notify: 
+- name_of_handler
+
+to pass a variable as a command line arg, specify the variables as usual in
+the task section and pass it with the --extra-vars={"nameofvar":"value","data":"another_var"}
+
+
+## a quick glace at loops in ansible
+ note {{ item }} - a special way to access the current item in the iteration
+
+- name:
+  apt:
+   name: {{ item }}
+   state: present
+ loop:
+  - nginx
+  - django
+
+loop can also be a variable containing a list
+ loop:{{ my_list_variable }}
+
+
+## ansible facts
+ ansible facts helps you get information about the remote system you are running a command on
+ eg ansible_facts["os_family"], look up docs for more
+
+## ansible vault
+ansible-vault create file
+ansible-vault view file
+just look up man page for more
+
+ansible-playbook --inventory inventoryfile.yaml -e path_ansible_file --ask-vault-password

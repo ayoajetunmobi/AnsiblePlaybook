@@ -1,0 +1,67 @@
+---
+ - name: Run a cmmand
+   hosts: webservers #group in hosts file
+   #remote_user: linux #user to run the task as on the system
+
+   #variables in ansible
+   vars:
+    #strings
+     name_data: "hello world"
+
+   #boolen
+     is_true: true
+
+   #list_variables 
+     list_data:
+     - name
+     - cat
+     - mellow
+
+   #dictionary
+     dict_data:
+      name: "apple"
+      cat: 1
+      mellow: 2
+
+   #nestedlist
+     my_nest_list:
+      - name: beverages
+        list_bev:
+         - milo
+         - ovaltin
+      - name: vegetables
+        my_veg:
+         - vegetable oil
+         - pumpkin
+
+
+   tasks:
+   - name:  list file in home directory
+     command: ls ~/
+     register: output    #store output of the above command in variable
+   #- name: my direcrory
+     #file:
+       #path: ~/getitdone
+       #state: directory
+   - name: Display command output
+     debug:
+       var: output.stdout_lines # print standsard output
+   - name: my list
+     debug:
+       var: name_data  # way to access string data
+   - name: check boolean # accessing boolean based on the when condition
+     debug:
+       msg: boolen is true
+     when: is_true
+   - name: all my list data #getting all data in list,to access a single variable reference it as a normal list
+     debug: 
+       var: list_data[0]
+   - name: all my list data #list data in dict
+     debug: 
+       var: dict_data.name
+       var: dict_data
+   - name: my nested list 
+     debug:
+       var: my_nest_list[1].my_veg[0]  
+       #using ginger template in a bit
+       #var: dict_data.keys() | list | map("upper") | list

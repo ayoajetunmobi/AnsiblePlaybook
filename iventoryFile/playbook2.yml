@@ -1,0 +1,21 @@
+---
+-  name: try2
+   hosts: inventory
+   remote_user: linux
+
+   environment:
+    EXAMPLE: ~/
+
+   vars_files:
+   - variable_file.yaml
+
+   roles:
+   - python
+   - role2
+
+   handlers:
+   - name: restart nginx
+     service:
+       name: nginx
+       state: restarted
+

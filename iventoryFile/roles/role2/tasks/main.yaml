@@ -1,0 +1,35 @@
+---
+- import_tasks: file1.yaml
+- name: second task role
+  command: ls /etc/shadow
+
+- name: generate ginger template
+  template:
+    src: jinjaconfig.j2
+    dest: /home/linux/my
+    owner: linux
+    group: linux
+    mode: "0741"
+  vars:
+    serverport: "{{ ansible_default_ipv4.address }}"
+
+- name: one more time
+  copy:
+    src: /root
+    dest: ~/
+  register: outagain
+  ignore_errors: true # a way to ignore error and just continue running ansible playbook
+
+- name: fatal errors
+  command: ls /etc/systemd
+  register: confirm
+  failed_when:
+ # - '"could not find" in outagain.msg'
+  - outagain is failed
+  #any_errors_fatal: false  # any failure when the condition in failed_when is evaluated allows the entire code to fail when fatal error is true
+
+- name: check
+  command: cat ~/my
+  register: cating
+  changed_when: cating.rc != 0
+  

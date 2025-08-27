@@ -1,0 +1,3 @@
+---
+- name: imported task
+  command: echo "hello world"
